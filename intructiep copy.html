@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trình thiết kế vé in</title>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  #ticket {
+    width: 100mm;
+    background: #fff;
+    padding: 10px;
+    box-shadow: 0 0 3px rgba(0,0,0,0.3);
+    min-height: 200px;
+  }
+
+  .draggable {
+    border: 1px dashed #ccc;
+    margin: 5px 0;
+    padding: 5px;
+    cursor: move;
+    background: #fff;
+    border-radius: 4px;
+  }
+
+  .draggable:hover {
+    background: #f9f9f9;
+  }
+
+  /* Placeholder hiển thị khi kéo */
+  .sortable-placeholder {
+    border: 2px dashed #007bff;
+    background: rgba(0, 123, 255, 0.1);
+    height: 40px;
+    margin: 5px 0;
+    border-radius: 4px;
+  }
+
+  #saveBtn {
+    margin-top: 15px;
+    padding: 8px 12px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div id="ticket"></div>
+<button id="saveBtn">💾 Lưu thành JSON</button>
+
+<script>
+const printData = [
+    {"type":"TEXT","font":23,"weight":true,"wap":1,"align":"CENTER","text":"@Model.TenDonVi"},
+    {"type":"TEXT","font":20,"weight":true,"wap":0,"align":"CENTER","text":"@Model.BienSoXe"}, 
+    {"type":"TEXT","font":20,"weight":true,"wap":0,"align":"CENTER","text":"280 Bà Triệu, P. Đông Thọ"}, 
+    {"type":"TEXT","font":20,"weight":true,"wap":0,"align":"CENTER","text":"TP. Thanh Hóa, T. Thanh Hóa"},
+    {"type":"TEXT","font":20,"weight":true,"wap":0,"align":"CENTER","text":"Mã số thuế: @Model.MaSoThue"}, 
+    {"type":"TEXT","font":20,"weight":true,"wap":0,"align":"CENTER","text":"Ký hiệu: @Model.MSKH - Số: @Model.MaHoaDon"}, 
+    {"type":"TEXT","font":28,"weight":true,"wap":0,"align":"CENTER","text":"@Model.TenVe"}, 
+    {"type":"TEXT","font":28,"weight":true,"wap":0,"align":"CENTER","text":"@Model.TenHienThi"}, 
+    {"type":"TEXT","font":30,"weight":true,"wap":0,"align":"CENTER","text":"Số tiền: @Model.GiaVe/lượt"},
+    {"type":"TEXT","font":18,"weight":true,"wap":0,"align":"CENTER","text":"(Đã bao gồm thuế GTGT và BH hành khách)"},
+    {"type":"TEXT","font":17,"weight":true,"wap":0,"align":"CENTER","text":"@Model.MaVe"}, 
+    {"type":"TEXT","font":24,"weight":true,"wap":0,"align":"CENTER","text":"Thời gian bán: @Model.GioBanVe @Model.NgayThangNam"}, 
+    {"type":"TEXT","font":22,"weight":true,"wap":0,"align":"CENTER","text":"Người thu: @Model.NhanVien"}, 
+    {"type":"QR","size":5,"error":3,"wap":1,"text":"VNPTEticket"}, 
+    {"type":"TEXT","font":22,"weight":true,"wap":0,"align":"CENTER","text":"Khách hàng giữ vé để kiểm tra"}, 
+    {"type":"TEXT","font":18,"weight":true,"wap":0,"align":"CENTER","text":"Phần mềm được cung cấp bởi VNPT"}, 
+    {"type":"TEXT","font":10,"weight":true,"wap":0,"align":"CENTER","text":" "}
+];
+
+// 🧩 Render JSON -> HTML
+function generateHtml(data) {
+  let html = '';
+  data.forEach((item, i) => {
+    if (item.type === "TEXT") {
+      html += `
+        <div class="draggable" data-type="TEXT" 
+             data-font="${item.font}" data-weight="${item.weight}" 
+             data-align="${item.align}" data-wap="${item.wap}" data-text="${item.text}">
+          <div style="font-size:${item.font}px; text-align:${item.align.toLowerCase()}; font-weight:${item.weight ? 'bold' : 'normal'};">
+            ${item.text}
+          </div>
+        </div>`;
+    }
+    else if (item.type === "QR") {
+      html += `
+        <div class="draggable" data-type="QR" data-size="${item.size}" data-text="${item.text}" data-wap="${item.wap}">
+          <div style="text-align:center;">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=${item.size * 50}x${item.size * 50}&data=${encodeURIComponent(item.text)}">
+          </div>
+        </div>`;
+    }
+  });
+  return html;
+}
+
+// Hiển thị ra HTML
+$('#ticket').html(generateHtml(printData));
+
+// Cho phép drag & drop reorder
+$('#ticket').sortable({
+  placeholder: "sortable-placeholder",
+  tolerance: "pointer",
+  revert: 150
+});
+
+// 🧾 Nút Lưu → convert HTML -> JSON
+$('#saveBtn').click(function() {
+  const result = [];
+  $('#ticket .draggable').each(function() {
+    const type = $(this).data('type');
+    if (type === "TEXT") {
+      result.push({
+        type: "TEXT",
+        font: parseInt($(this).data('font')),
+        weight: $(this).data('weight') === true || $(this).data('weight') === "true",
+        align: $(this).data('align'),
+        wap: parseInt($(this).data('wap')),
+        text: $(this).data('text')
+      });
+    } else if (type === "QR") {
+      result.push({
+        type: "QR",
+        size: parseInt($(this).data('size')),
+        wap: parseInt($(this).data('wap')),
+        text: $(this).data('text')
+      });
+    }
+  });
+
+  console.log("➡ JSON xuất ra:", result);
+  alert("JSON đã log ra console!");
+});
+</script>
+
+</body>
+</html>

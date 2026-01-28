@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sản phẩm tươi ngon</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13ec13",
+            "background-light": "#f6f8f6",
+            "background-dark": "#102210",
+          },
+          fontFamily: {
+            "display": ["Be Vietnam Pro", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-[#0d1b0d] dark:text-gray-200 flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined text-3xl">eco</span>
+</div>
+<h1 class="text-[#0d1b0d] dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Sản phẩm tươi ngon</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-[#0d1b0d] dark:text-gray-200 gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined text-2xl">shopping_cart</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow pb-24">
+<!-- Search Bar -->
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+<div class="text-green-700 dark:text-green-300 flex border-none bg-primary/20 dark:bg-primary/30 items-center justify-center pl-4 rounded-l-xl border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#0d1b0d] dark:text-gray-100 focus:outline-0 focus:ring-0 border-none bg-primary/20 dark:bg-primary/30 focus:border-none h-full placeholder:text-green-700 dark:placeholder:text-green-300/70 px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Tìm cà chua, rau xà lách..." value=""/>
+</div>
+</label>
+</div>
+<!-- Header Image / Promotional Banner -->
+<div class="px-4 py-2">
+<div class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden rounded-xl min-h-[160px] p-4 text-white" data-alt="Promotional banner showing fresh vegetables with a special offer" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAxvE2SgMwuUbBqugiKF0YJAtdSFKYklHJv9yBJG_ob6CaUBu544-ryUHXiW1rowPXfzP430C88_7-08F1bYK6nqGu_VDXpGosalWfzPHrcgQmKSosKkTfMQh0evXHtMvy87a4hRFSVRDtmXRE1Pu8CgAOKbCGh9zuyPGoSQijStYTV9Izc8hBxsC1QEA05mTs8dnk2elNahGm2TVhTsd3GoPXiyWPajJT_LGlCEujTmW5QGhPxcBi0exxCIk-Cio6xbcITBSKoBWLh");'>
+<h2 class="text-2xl font-bold">Giảm giá 30%</h2>
+<p class="text-sm">Cho tất cả các loại rau hữu cơ!</p>
+</div>
+</div>
+<!-- Chips / Category Filters -->
+<div class="flex gap-3 p-3 overflow-x-auto whitespace-nowrap" style="scrollbar-width: none; -ms-overflow-style: none;">
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 dark:bg-primary/30 pl-4 pr-4 cursor-pointer ring-2 ring-primary">
+<p class="text-[#0d1b0d] dark:text-gray-100 text-sm font-medium leading-normal">Tất cả</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 dark:bg-primary/30 pl-4 pr-4 cursor-pointer">
+<p class="text-[#0d1b0d] dark:text-gray-100 text-sm font-medium leading-normal">Rau ăn lá</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 dark:bg-primary/30 pl-4 pr-4 cursor-pointer">
+<p class="text-[#0d1b0d] dark:text-gray-100 text-sm font-medium leading-normal">Củ &amp; Quả</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 dark:bg-primary/30 pl-4 pr-4 cursor-pointer">
+<p class="text-[#0d1b0d] dark:text-gray-100 text-sm font-medium leading-normal">Trái cây</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 dark:bg-primary/30 pl-4 pr-4 cursor-pointer">
+<p class="text-[#0d1b0d] dark:text-gray-100 text-sm font-medium leading-normal">Khuyến mãi</p>
+</div>
+</div>
+<!-- Section Header -->
+<h2 class="text-[#0d1b0d] dark:text-gray-100 text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-4">Gợi ý cho bạn</h2>
+<!-- Product Grid -->
+<div class="grid grid-cols-2 gap-4 px-4">
+<!-- Product Card 1 -->
+<div class="flex flex-col overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-md">
+<div class="relative">
+<img class="aspect-square w-full object-cover" data-alt="Fresh broccoli florets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUW94ZswNPeOp3FuGhh91rbqVsJU4PGCZOuEAyzIan-2Qe-nilO4Cx6g5B1yXCx20WAt8AP_kP8p_WZLM2WsWILHjsSBI7IPu6HFwZUOhZQnUDNSpj0d8tGRAuHt2kj-0wDC_HzZDRfGTDcH6nKM1BLSR7xy_UL6hwe5iL3Bl_rF8jV1beRnHe3bL5JfBRkasdkQxBrC-sgnICMenV73sq_ZEkeNwSkpIWLSQzCvlOAWHUd-sVq1GlUml6mU_zf9Hp8Ggewa5Tc1C8"/>
+<div class="absolute top-2 left-2 rounded-full bg-primary/80 px-2 py-1 text-xs font-bold text-white">Mới</div>
+</div>
+<div class="flex flex-1 flex-col p-3">
+<h3 class="flex-1 font-semibold text-[#0d1b0d] dark:text-gray-200">Bông cải xanh</h3>
+<div class="mt-2 flex items-center justify-between">
+<p class="text-sm text-gray-600 dark:text-gray-400">
+<span class="text-base font-bold text-[#0d1b0d] dark:text-gray-100">45.000đ</span> / kg
+              </p>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white transition-transform duration-200 hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="flex flex-col overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-md">
+<img class="aspect-square w-full object-cover" data-alt="Fresh organic tomatoes on the vine" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPlq2gywOC0QRTk0hYvcZdloHqSLdwZOYTYw2-c7OQV92uPh9TOdUvg2PasEYMjw_CSvnIVAu-kPrtJL9LkdyWboL7j1qMTdyfMzu5MSw2UkqMAs8eAKc6SF5NFjGuB7OYmCfwLC6MY8aJfLx4ApxQUxJPT5n_53PoZ0z00s-GkqNFM9wAjeQDMpA76PwH2CrvOeoJF6DfaMV8iQYdCIkiaZ_A86ki0F6rT7_DcBZqksJJvNQmhgfotkIH6USX_Dr7uc-ZowlmEz_b"/>
+<div class="flex flex-1 flex-col p-3">
+<h3 class="flex-1 font-semibold text-[#0d1b0d] dark:text-gray-200">Cà chua hữu cơ</h3>
+<div class="mt-2 flex items-center justify-between">
+<p class="text-sm text-gray-600 dark:text-gray-400">
+<span class="text-base font-bold text-[#0d1b0d] dark:text-gray-100">32.000đ</span> / kg
+              </p>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white transition-transform duration-200 hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="flex flex-col overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-md">
+<div class="relative">
+<img class="aspect-square w-full object-cover" data-alt="A bunch of ripe bananas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzMSH_APFAtq4z8OKHewZP9Li0kiuQndrbW-ig6Q8TTYfYZry856y_u8rq8W1woPmX5hMlVkkbYRYbUM4QenI5olM9ugKWcWVk9CesSkytnQVxYeQCZ2H99FgbMmsM5-Wm9EbL225Eh9MP9eVkK3G3PwD3KwrXX1N3eTIyoqgeMvDCq3nonWl5EYhodUwE-cB1uSJi_-R6SrbGLE9dRFE71bOWspTU_EGEGzxHGnZOFdXG_9JBy3J7pyzXyUicX652zjG_4s2FFzj0"/>
+<div class="absolute top-2 left-2 rounded-full bg-amber-500/80 px-2 py-1 text-xs font-bold text-white">Giảm giá</div>
+</div>
+<div class="flex flex-1 flex-col p-3">
+<h3 class="flex-1 font-semibold text-[#0d1b0d] dark:text-gray-200">Chuối tiêu</h3>
+<div class="mt-2 flex items-center justify-between">
+<p class="text-sm text-gray-600 dark:text-gray-400">
+<span class="text-base font-bold text-[#0d1b0d] dark:text-gray-100">25.000đ</span> / nải
+              </p>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white transition-transform duration-200 hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="flex flex-col overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-md">
+<img class="aspect-square w-full object-cover" data-alt="Fresh crisp carrots with green tops" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMugLpMUCThZU0ed_5H6EH8ZEFyYF1KwMLiT5WVtBlCZhCSKCatMY5s18-Wg0oAmixKk_cifa3gT4GtCNWJMi8wIzJIrHtWbzlO9WpQZmtb_TwIdGawFj9CNg0j--0TZT9OU9IKRWuTy8rAuSIMLVuYNFNHIRPlawh2TkzXu89r-jVoMgdkvUOPBER4a-qhDrLIQ4Hl4TVVBhviL9iHlF7J3QPTJvWOFKLZEi0lOJqZA-bHHyiAR1_0pmrneonntBtEOSvOYgddG4Y"/>
+<div class="flex flex-1 flex-col p-3">
+<h3 class="flex-1 font-semibold text-[#0d1b0d] dark:text-gray-200">Cà rốt Đà Lạt</h3>
+<div class="mt-2 flex items-center justify-between">
+<p class="text-sm text-gray-600 dark:text-gray-400">
+<span class="text-base font-bold text-[#0d1b0d] dark:text-gray-100">18.000đ</span> / kg
+              </p>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white transition-transform duration-200 hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined text-xl">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-10 flex h-20 justify-around border-t border-gray-200 dark:border-gray-700 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-sm">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="text-xs font-semibold">Trang chủ</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined">manage_search</span>
+<span class="text-xs font-medium">Khám phá</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-xs font-medium">Giỏ hàng</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-xs font-medium">Tài khoản</span>
+</a>
+</nav>
+</div>
+</body></html>

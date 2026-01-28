@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi" style="margin-top: 2px;">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Vé điện tử</title>
+        <style>
+            body {
+                font-size: 40px;
+                font-family: Arial, Helvetica, sans-serif;
+                width: 100%;
+                font-weight: 600;
+            }
+            .ticket {
+                padding: 0;
+                margin: 0 auto;
+                width: 180mm;
+                background: #fff;
+                margin-top: 80px;
+
+                transform: scale(0.5);
+                border: 1px solid;
+                padding: 5px;
+                
+            }
+            .ticket:not(:first-child) {
+                margin-top: 5mm;
+            }
+            img {
+                max-width: inherit;
+                width: inherit;
+            }
+            @media print {
+                body,
+                html {
+                    margin: 0;
+                }
+                .hidden-print,
+                .hidden-print * {
+                    display: none !important;
+                }
+                .ticket {
+                    page-break-before: always;
+
+                    margin: 0 auto;
+                    width: 180mm;
+                    background: #fff;
+                    margin-top: 80px;
+                    width: 100%;
+                    margin: 0;
+
+                    transform: scale(0.5);
+                    border: 1px solid;
+                    padding: 5px;
+                }
+                @page {
+                    size: JIS-B4;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="ticket">
+            <table style="width: 100%;">
+                <tr>
+                    <td style="text-align: center; font-size: 40px;">
+                        <span>CÔNG TY CỔ PHẦN BẾN XE QUẢNG NINH</span><br>
+                        <span>-----***-----</span> <span style="font-size: 35px; display: block;">Mã số thuế: 5700100640</span> <span style="font-size: 35px; display: block;">Điện thoại:0333846423</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: 700; padding-top: 10px; padding-bottom: 20px;">
+                        <span style="display: block; font-size: 40px; margin-bottom: 30px;">@Model.TenVe</span> 
+                        <span style="display: block; font-size: 60px; margin-bottom: 40px;">Số tiền: @Model.GiaVe <i>@Model.StringVAT</i> </span>
+                    </td>
+                </tr>
+            </table>
+            <table style="width: 100%;">
+                <tr>
+                    <td style="width: 25mm; text-align: center;" rowspan="3">
+                        <span style="font-size: 30px;">@Model.MaVe</span> <img style="width: 50mm;" src="data:image/jpeg;base64,@Model.QRCode"></td>
+                    <td style="text-align: center; width: 100mm; font-size: 35px;">
+                        <span style="display: block;">Giờ: @Model.GioBanVe</span> 
+                        <span style="display: block;">Ngày: @Model.NgayThangNam</span> 
+                        <span style="display: block; font-weight: 700; font-size: 35px; margin-top: 5px; margin-bottom: 5px;">
+                            <i>Người thu tiền</i></span>
+                        <span style="display: block; font-weight: 700; font-size: 35px;">@Model.NhanVien</span>
+                    </td>
+                </tr>
+            </table>
+            <table style="margin-top: 3mm;">
+                <tr style="width: 80mm;">
+                    <td colspan="2" style="text-align: left; font-size: 30px;">
+                        <span style="display: block;">Địa chỉ: Số 354, đường Hạ Long, Phường Bãi Cháy, Tỉnh Quảng Ninh, Việt Nam</span> <span style="display: block; font-size: 30px;">Mã hóa đơn: @Model.MaHoaDon</span>
+                    </td>
+                </tr>
+<tr style="width: 100%;">
+                <td height="74" style="text-align: center; font-size: 22px;"> 
+					<span style="display: block;">Đơn vị cung cấp hóa đơn điện tử:</span> 
+					<span style="display: block;">Tập đoàn Bưu chính Viễn thông Việt Nam VNPT (MST: 0108212803 - SDT: 1800.1260)</span>
+					<span style="display: block;">Tra cứu hóa đơn tại: @Model.LinkTraCuu</span>	
+										
+				</td>
+          </tr>
+            </table>
+        </div>
+    </body>
+</html>

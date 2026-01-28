@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>HTML vs Canvas</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    .wrap {
+      display: flex;
+      gap: 20px;
+    }
+    .box {
+      width: 350px;
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    canvas {
+      border: 1px solid red;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HTML gốc -->
+  <div class="box" id="htmlSource">
+    <table style="width:100%;" border="0">
+      <tr>
+        <td style="font-size:10pt;font-family:Arial">
+          mẫu in 80mm hst<br>
+          @Model.TenDonVi<br>
+          -----***-----<br>
+          <b>Mã số thuế:</b> @Model.MaSoThue<br>
+          <b>Điện thoại:</b> @Model.SoDienThoai<br>
+          <div style="font-size:16pt;font-weight:bold;margin-top:10px">
+            @Model.TenHienThi
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Canvas -->
+  <div class="box">
+    <canvas id="previewCanvas"></canvas>
+  </div>
+
+</div>
+
+<script>
+const source = document.getElementById("htmlSource");
+const canvas = document.getElementById("previewCanvas");
+
+html2canvas(source, {
+  scale: 2, // 🔥 gấp đôi độ phân giải
+  backgroundColor: "#fff"
+}).then(c => {
+  canvas.width = c.width;
+  canvas.height = c.height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(c, 0, 0);
+});
+</script>
+
+</body>
+</html>

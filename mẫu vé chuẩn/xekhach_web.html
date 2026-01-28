@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang='vi' style="margin-top: 2px;">
+
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <meta http-equiv='X-UA-Compatible' content='ie=edge'>
+    <title>Vé điện tử</title>
+    <style>
+        body {
+            font-size: 15px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .ticket {
+            border: 1px solid #000;
+            padding: 0mm;
+            margin: 0 auto;
+            height: auto;
+            width: 80mm;
+            background: #FFF;
+            transform-origin: left;
+        }
+
+        img {
+            max-width: inherit;
+            width: inherit;
+        }
+
+        @media print {
+
+            .hidden-print,
+            .hidden-print * {
+                display: none !important;
+            }
+
+            .ticket {
+                page-break-after: always;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class='ticket'>
+        <table style="width:100%;">
+
+            <tr>
+                <td colspan="" style="text-align: center;padding-top: 5px;"> <span
+                        style="font-size: 13px; font-weight: bold;">@Model.TenDonVi</span><br>
+                    <span style='font-size: 11px; display: block;'>Mã số thuế: <label
+                            style="font-weight: bold;">@Model.MaSoThue</label>
+                        <span style="display: block;">Đ/c: @Model.DiaChi</span>
+                        <span style="display: block;">Số điện thoại: @Model.SoDienThoai</span>
+
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: center; font-weight: bold; padding-top: 0px; padding-bottom: 0px;">
+                    <pre
+                        style="display: block; font-size: 18px;font-family: Arial, Helvetica, sans-serif;text-transform: uppercase;height: 10px;">VÉ XE KHÁCH</pre>
+                    <span style="display: block; font-size: 14px;">BKS: @Model.TenKhachMua
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: left; padding-bottom: 5px;">
+                    <span style="display: block; font-size: 4px; "><br>
+                    </span>
+                    <span style="display: block; font-size: 18px; font-weight: bold;text-align: center;">Tuyến
+                        đường</span>
+                    <span
+                        style="display: block; font-size: 14px; font-weight: bold;text-align: center;">@Model.TenHienThi</span>
+                    <span style="display: block; font-weight: bold; font-size: 18px;text-align: center;">Giá tiền:
+                        @Model.GiaVe /người/lượt</span>
+                    <span style="display: block; font-size: 4px; "><br></span>
+                    <label style="display: block; font-size: 14px; margin-left: 10px;">Số ghế: @Model.GheNgoi. Số
+                        xe: @Model.BienXeKhach.</label>
+                    <label style="display: block; font-size: 14px; margin-left: 10px;">Thời gian khởi
+                        hành:@Model.ThoiGianXuatBen</label>
+
+
+                    <label style="display: block; font-size: 11px; font-style: italic;text-align: center;">(Đã có thuế
+                        GTGT và bảo hiểm khách hàng)</label>
+                </td>
+            </tr>
+        </table>
+        <table style="width:100%;">
+            <tr>
+                <td style="width: 25mm;text-align: center;" rowspan="3"> <span
+                        style="font-size: 11px;">@Model.MaVe</span>
+                    <img style='width: 20mm;' src='data:image/png;base64,@Model.QRCode'>
+                </td>
+                <td style="text-align: center; width: 65mm;">
+
+                    <span style="display: block;">@Model.NgayThangNam</span>
+                    <span style="display: block; font-weight: bold;">Người thu tiền</span> <span>@Model.NhanVien</span>
+                    <span style="display: block;">Mẫu số - ký hiệu: @Model.MSKH</span>
+                    <span style="display: block;">Mã hóa đơn: @Model.MaHoaDon</span>
+                    <span style="display: block;">Mã tra cứu: @Model.Fkeys</span>
+                </td>
+            </tr>
+        </table>
+        <table style="margin-top: 1mm;width: 100%;">
+            <tr style="width: 80mm;">
+                <!--  <td colspan="2" style="text-align: left; font-size: 11px;"> <span style="display: block; font-size: 12px; font-style: italic;">Chú ý: Quý khách có mặt tại tàu trước 15 phút khi tàu rời bến, quá giờ tàu chạy vé không còn giá trị.</span>
+ <span style="display: block; font-size: 12px;">Cảm ơn Quý khách đã sử dụng dịch vụ của chúng tôi - Hẹn gặp lại</span>
+                </td>-->
+            </tr>
+            <tr style="width: 100%;">
+                <td style="text-align: center; font-size: 9px;">
+                    <span style="display: block;">Đơn vị cung cấp hóa đơn điện tử:</span>
+                    <span style="display: block;">Tập đoàn Bưu chính Viễn thông Việt Nam VNPT<br>(MST: 0108212803 - SDT:
+                        1800.1260)</span>
+                    <span style="display: block;">Tra cứu hóa đơn tại:
+                        @Model.LinkTraCuu</span>
+
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>HTML vs Canvas</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    .box {
+      width: 350px;
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      /* khung hiển thị */
+      height: auto;
+      display: block;
+      border: 1px solid red;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <!-- HTML gốc -->
+    <div class="box" id="htmlSource">
+      <table style="width:100%;" border="0">
+        <tr>
+          <td style="font-size:10pt;font-family:Arial">
+            mẫu in 80mm hst<br>
+            @Model.TenDonVi<br>
+            -----***-----<br>
+            <b>Mã số thuế:</b> @Model.MaSoThue<br>
+            <b>Điện thoại:</b> @Model.SoDienThoai<br>
+            <div style="font-size:16pt;font-weight:bold;margin-top:10px">
+              @Model.TenHienThi
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Canvas -->
+    <div class="box">
+      <canvas id="previewCanvas"></canvas>
+    </div>
+
+  </div>
+
+  <script>
+    const source = document.getElementById("htmlSource");
+    const canvas = document.getElementById("previewCanvas");
+
+    const DISPLAY_WIDTH = 330;   // chiều rộng khung (px)
+    const SCALE = 5;
+
+    html2canvas(source, {
+      scale: SCALE,
+      backgroundColor: "#fff"
+    }).then(c => {
+      const ratio = c.height / c.width;
+
+      // 👉 độ phân giải thật (2x)
+      canvas.width = DISPLAY_WIDTH * SCALE;
+      canvas.height = DISPLAY_WIDTH * ratio * SCALE;
+
+      // 👉 kích thước hiển thị
+      canvas.style.width = DISPLAY_WIDTH + "px";
+      canvas.style.height = DISPLAY_WIDTH * ratio + "px";
+
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(1, 0, 0, 1, 0, 0); // reset
+      ctx.drawImage(
+        c,
+        0, 0, c.width, c.height,
+        0, 0, canvas.width, canvas.height
+      );
+    });
+  </script>
+
+
+</body>
+
+</html>

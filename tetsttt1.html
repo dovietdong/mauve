@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <meta http-equiv='X-UA-Compatible' content='ie=edge'>
+    <title>Vé điện tử</title>
+    <style>
+        body {
+            font-size: 13px;
+            font-family: Times New Roman, Arial, Helvetica, sans-serif;
+        }
+
+        .ticket {
+            border: 1px solid #000;
+            margin: 18px auto;
+            padding: 0 5px;
+            width: 80mm;
+            background: #FFF;
+            color: #000;
+            line-height: 1.4;
+            font-family: Times New Roman, Arial, Helvetica, sans-serif;
+            font-size: 13px;
+        }
+
+        .ticket table {
+            border-collapse: collapse;
+            table-layout: fixed;
+            width: 100%;
+        }
+
+        .ticket td {
+            vertical-align: top;
+            word-wrap: break-word;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .sortable-td {
+            min-height: 30px;
+            padding: 0 0 5px 0;
+        }
+
+        .sortable-span {
+            display: block;
+            text-align: center;
+            font-size: 13px;
+            /* font-size mặc định */
+            font-family: Arial, sans-serif;
+        }
+
+        .span-label:not(:empty)::after {
+            content: ": ";
+        }
+
+        @media print {
+
+            .hidden-print,
+            .hidden-print * {
+                display: none !important;
+            }
+
+            .ticket {
+                page-break-after: always;
+                break-after: page;
+            }
+
+            .selected-span {
+                border: none !important;
+                background-color: white !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ticket">
+        <table style="width:100%;" class="JPadding JColResizer" id="JColResizer0">
+            <tbody>
+                <tr class="sortable-tr ui-sortable">
+                    <td class="sortable-td connectedSortable ui-sortable-handle ui-sortable selected-td"
+                        style="width: 100%;">
+                        <span class="sortable-span ui-sortable-handle" style="font-size: 13px;">
+                            <span class="span-label" data-label="Tên đơn vị"></span>
+                            <span class="span-value">@Model.TenDonVi</span>
+                        </span>
+                        <span class="sortable-span ui-sortable-handle" style="font-size: 13px;">
+                            <span class="span-label" data-label="">-----***-----</span>
+                            <span class="span-value"></span>
+                        </span>
+                        <span class="sortable-span ui-sortable-handle" style="font-size: 13px;">
+                            <span class="span-label" data-label="Mã số thuế">Mã số thuế</span>
+                            <span class="span-value">@Model.MaSoThue</span>
+                        </span>
+                        <span class="sortable-span ui-sortable-handle" style="font-size: 13px;">
+                            <span class="span-label" data-label="Điện thoại">Điện thoại</span>
+                            <span class="span-value">@Model.SoDienThoai</span>
+                        </span>
+                        <span class="sortable-span ui-sortable-handle selected-span"
+                            style="font-weight: bold; padding-top: 14px; padding-bottom: 14px; font-size: 18px;">
+                            <span class="span-label" data-label="Tên hiển thị"></span>
+                            <span class="span-value">@Model.TenHienThi</span>
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table style="width:100%;" class="JPadding JColResizer" id="JColResizer1">
+            <tbody>
+                <tr class="sortable-tr ui-sortable">
+                    <td class="sortable-td connectedSortable ui-sortable-handle ui-sortable" style="width: 100%;">
+                        <span class="sortable-span ui-sortable-handle"
+                            style="font-weight: bold; font-size: 18px; padding-top: 3px; padding-bottom: 3px; color: rgb(0, 0, 0);">
+                            <span class="span-label" data-label="Giá vé">Số tiền</span>
+                            <span class="span-value">@Model.GiaVe</span>
+                        </span><span class="sortable-span ui-sortable-handle" title="" style=""><span class="span-label"
+                                data-label="Số tiền bằng chữ">Số tiền bằng chữ</span><span
+                                class="span-value">@Model.TienBangChu</span></span><span
+                            class="sortable-span ui-sortable-handle" title="" style=""><span class="span-label"
+                                data-label="Số lượng vé gộp">Số lượng vé gộp</span><span
+                                class="span-value">@Model.SoLuongVeMerge</span></span><span
+                            class="sortable-span ui-sortable-handle" title="Áp dụng với in gộp"
+                            style="font-size: 13px;"><span class="span-label" data-label="Tổng tiền các vé đã bán">Tổng
+                                tiền các vé đã bán</span><span
+                                class="span-value">@Model.TongTienCacVe</span></span><span
+                            class="sortable-span ui-sortable-handle" title="" style="font-size: 13px;"><span
+                                class="span-label" data-label="Loại tiền tệ">Loại tiền tệ</span><span
+                                class="span-value">@Model.LoaiTienTe</span></span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table style="width:100%;">
+            <tbody>
+                <tr class="sortable-tr ui-sortable">
+                    <td class="sortable-td connectedSortable ui-sortable ui-sortable-handle">
+
+                        <span class="sortable-span"
+                            style="font-size: 13px; font-family: Arial, sans-serif; font-weight: bold;">
+                            <span class="span-label span-ghichu" data-label="Ghi chú">Thông tin giảm trừ</span>
+                            <span class="span-value"></span>
+                            <i class="icon red isax-trash1 pointer f16 delete-span-icon" style="display: none"></i>
+                        </span><span class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; text-align: left; display: block; padding: 0px 10px;"><span
+                                class="span-label" data-label="Thông tin số tiền giảm trừ">Thông tin số tiền giảm
+                                trừ</span><span class="span-value">@Model.SoTienGiamTruNQ</span></span><span
+                            class="sortable-span ui-sortable-handle"
+                            title="Số tiền vé giảm sau khi trừ thuế = giá vé - số tiền giảm trừ"
+                            style="font-size: 13px; text-align: left; display: block; padding-left: 10px; padding-right: 10px;"><span
+                                class="span-label" data-label="Số tiền vé giảm sau khi trừ thuế">Số tiền vé giảm sau khi
+                                trừ thuế</span><span class="span-value">@Model.GiaGiamSauNQ</span></span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table style="width:100%;" class="JPadding JColResizer" id="JColResizer5">
+            <tbody>
+                <tr class="sortable-tr ui-sortable">
+                    <td class="sortable-td connectedSortable ui-sortable ui-sortable-handle" style="width: 100%;">
+
+                        <span class="sortable-span"
+                            style="font-size: 13px; font-family: Arial, sans-serif; font-weight: bold;">
+                            <span class="span-label span-ghichu" data-label="Ghi chú">Thông tin khách hàng</span>
+                            <span class="span-value"></span>
+                            <i class="icon red isax-trash1 pointer f16 delete-span-icon" style="display: none"></i>
+                        </span><span class="sortable-span ui-sortable-handle"
+                            title="Nếu ko nhập thì mặc định là hiển thị “Người mua không cung cấp tên, địa chỉ, mã số thuế"
+                            style="font-size: 13px; padding-left: 10px; padding-right: 10px; text-align: left; display: block;"><span
+                                class="span-label" data-label="Tên người mua/ nhập thông tin">Tên người mua</span><span
+                                class="span-value">@Model.TenKhachHang</span></span><span
+                            class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; padding-left: 10px; padding-right: 10px; text-align: left; display: block;"><span
+                                class="span-label" data-label="Tên khách hàng">Tên khách hàng</span><span
+                                class="span-value">@Model.TenKhachHang</span></span><span
+                            class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; text-align: left; display: block; padding-left: 10px; padding-right: 10px;"><span
+                                class="span-label" data-label="Mã số thuế khách hàng">Mã số thuế khách hàng</span><span
+                                class="span-value">@Model.MaSoThueKH</span></span><span
+                            class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; padding-left: 10px; padding-right: 10px; text-align: left; display: block;"><span
+                                class="span-label" data-label="Mã đơn vị quan hệ ngân sách khách hàng">Mã đơn vị quan hệ
+                                ngân sách</span><span class="span-value">@Model.MaDonViQHNSKH</span></span><span
+                            class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; text-align: left; display: block; padding-left: 10px; padding-right: 10px;"><span
+                                class="span-label" data-label="CCCD  khách hàng">CCCD khách hàng</span><span
+                                class="span-value">@Model.CCCDKH</span></span><span
+                            class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; text-align: left; display: block; padding-left: 10px; padding-right: 10px;"><span
+                                class="span-label" data-label="Số hộ chiếu khách hàng">Số hộ chiếu khách
+                                hàng</span><span class="span-value">@Model.SoHoChieuKH</span></span><span
+                            class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; text-align: left; display: block; padding-left: 10px; padding-right: 10px;"><span
+                                class="span-label" data-label="Địa chỉ  khách hàng">Địa chỉ khách hàng</span><span
+                                class="span-value">@Model.DiaChiKH</span></span><span
+                            class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; color: rgb(0, 0, 0); padding-left: 10px; padding-right: 10px; text-align: left; display: block;"><span
+                                class="span-label" data-label="Tên đơn vị mua">Tên đơn vị mua</span><span
+                                class="span-value">@Model.Tendonvimua</span></span><span
+                            class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; text-align: left; display: block; padding-left: 10px; padding-right: 10px;"><span
+                                class="span-label" data-label="Số điện thoại khách hàng">Số điện thoại khách
+                                hàng</span><span class="span-value">@Model.SoDienThoaiKH</span></span><span
+                            class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; padding-left: 10px; padding-right: 10px; text-align: left; display: block;"><span
+                                class="span-label" data-label="Quốc tịch">Quốc tịch</span><span
+                                class="span-value">@Model.QuocTich</span></span><span
+                            class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; padding-left: 10px; padding-right: 10px; text-align: left; display: block;"><span
+                                class="span-label" data-label="Email khách hàng">Email khách hàng</span><span
+                                class="span-value">@Model.EmailKhachHang</span></span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table style="width:100%;">
+            <tbody>
+                <tr class="sortable-tr ui-sortable">
+                    <td class="sortable-td connectedSortable ui-sortable ui-sortable-handle">
+
+                        <span class="sortable-span"
+                            style="font-size: 13px; font-family: Arial, sans-serif; font-weight: bold;">
+                            <span class="span-label span-ghichu" data-label="Ghi chú">Thông tin xe khách:</span>
+                            <span class="span-value"></span>
+                            <i class="icon red isax-trash1 pointer f16 delete-span-icon" style="display: none"></i>
+                        </span><span class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; text-align: left; display: block; padding-left: 10px; padding-right: 10px;"><span
+                                class="span-label" data-label="Biển số xe">Biển số xe</span><span
+                                class="span-value">@Model.BienSoXe</span></span><span
+                            class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; padding-left: 10px; padding-right: 10px; text-align: left; display: block;"><span
+                                class="span-label" data-label="Số ghế">Số ghế</span><span
+                                class="span-value">@Model.GheNgoi</span></span><span
+                            class="sortable-span ui-sortable-handle" title="Thời gian khởi hành/ thời gian bắt đầu.
+Quy tắc: DD/MM/YYYY hh:mm
+Ko nhập hoặc ko chọn giờ, phút xuất bến -&gt; ko hiển thị
+" style="font-size: 13px; text-align: left; display: block; padding-left: 10px; padding-right: 10px;"><span
+                                class="span-label" data-label="Thời gian khởi hành/ thời gian bắt đầu">Thời gian khởi
+                                hành/ thời gian bắt đầu</span><span
+                                class="span-value">@Model.ThoiGianXuatBen</span></span><span
+                            class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 13px; text-align: left; display: block; padding-left: 10px; padding-right: 10px;"><span
+                                class="span-label" data-label="Ghi chú của vé ở danh mục loại vé">Ghi chú</span><span
+                                class="span-value">@Model.GhiChuLoaiVe</span></span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table style="width:100%;" class="JPadding JColResizer" id="JColResizer2">
+            <tbody>
+                <tr class="sortable-tr ui-sortable">
+                    <td class="sortable-td connectedSortable ui-sortable-handle ui-sortable show-handle"
+                        style="width: 34.2%;">
+                        <span class="sortable-span ui-sortable-handle" style="font-size: 12px;">
+                            <span class="span-label" data-label="Mã vé"></span>
+                            <span class="span-value">@Model.MaVe</span>
+                        </span>
+                        <img class="sortable-span qr-resizable ui-sortable-handle" id="qr-resizable"
+                            style="display: block; margin: 0 auto; width: 22mm; height: 22mm;"
+                            src="data:image/png;base64,@Model.QRCode">
+                    </td>
+                    <td class="sortable-td connectedSortable ui-sortable-handle ui-sortable" style="width: 65.8%;">
+                        <span class="sortable-span ui-sortable-handle" style="">
+                            <span class="span-label" data-label="Ngày xuất vé (dd/mm/yyyy)"></span>
+                            <span class="span-value">@Model.NgayThangNam</span>
+                        </span>
+                        <span class="sortable-span ui-sortable-handle" style="font-weight: bold;">
+                            <span class="span-label" data-label="">Người thu tiền</span>
+                        </span>
+                        <span class="sortable-span ui-sortable-handle" style="">
+                            <span class="span-label" data-label="Tên nhân viên"></span>
+                            <span class="span-value">@Model.NhanVien</span>
+                        </span><span class="sortable-span ui-sortable-handle" title="" style=""><span class="span-label"
+                                data-label="Số lần in lại của vé">Số lần in lại của vé</span><span
+                                class="span-value">@Model.SoLanInLai</span></span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table style="width:100%;" class="JPadding JColResizer" id="JColResizer3">
+            <tbody>
+                <tr class="sortable-tr ui-sortable">
+                    <td class="sortable-td connectedSortable ui-sortable-handle ui-sortable" style="width: 100%;">
+                        <span class="sortable-span ui-sortable-handle" style="font-size: 12px; text-align: left;">
+                            <span class="span-label" data-label="Địa chỉ">Địa chỉ</span>
+                            <span class="span-value">@Model.DiaChi</span>
+                        </span><span class="sortable-span ui-sortable-handle" title=""
+                            style="font-size: 12px; text-align: left; display: block;"><span class="span-label"
+                                data-label="Số hóa đơn/ số biên lai">Số hóa đơn/ số biên lai</span><span
+                                class="span-value">@Model.MaHoaDon</span></span>
+                        <span class="sortable-span ui-sortable-handle" style="font-size: 12px; text-align: left;">
+                            <span class="span-label" data-label="Mẫu số - ký hiệu">Mẫu số - ký hiệu</span>
+                            <span class="span-value">@Model.MSKH</span>
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table style="width:100%;" class="JPadding JColResizer" id="JColResizer4">
+            <tbody>
+                <tr class="sortable-tr ui-sortable">
+                    <td class="sortable-td connectedSortable ui-sortable-handle ui-sortable" style="width: 100%;">
+                        <span class="sortable-span ui-sortable-handle"
+                            style="font-size: 9px; padding-left: 25px; padding-right: 25px;">
+                            <span class="span-label" data-label="">Đơn vị cung cấp hóa đơn điện tử: Tập đoàn Bưu chính
+                                Viễn thông Việt Nam VNPT (MST: 0100684378 -SĐT: 1800.1260)</span>
+                        </span>
+                        <span class="sortable-span ui-sortable-handle" style="font-size: 9px;">
+                            <span class="span-label" data-label="Link tra cứu hóa đơn">Tra cứu hóa đơn tại</span>
+                            <span class="span-value">@Model.LinkTraCuu</span>
+                        </span>
+                        <span class="sortable-span ui-sortable-handle" style="font-size: 9px;">
+                            <span class="span-label" data-label="Mã tra cứu hóa đơn">Mã tra cứu</span>
+                            <span class="span-value">@Model.MaTraCuuHoaDon</span>
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>

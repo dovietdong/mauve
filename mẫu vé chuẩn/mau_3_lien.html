@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang='vi'>
+
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <meta http-equiv='X-UA-Compatible' content='ie=edge'>
+    <title>Vé điện tử</title>
+    <style>
+        body {
+            font-size: 15px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        hr {
+            margin: 0px;
+            border-top: 1px dashed black;
+        }
+
+        .ticket {
+            border: 1px solid #000;
+            padding: 0mm;
+            margin: 0 auto;
+            height: auto;
+            width: 80mm;
+            background: #FFF;
+            transform-origin: left;
+        }
+
+        img {
+            max-width: inherit;
+            width: inherit;
+        }
+
+        @media print {
+
+            .hidden-print,
+            .hidden-print * {
+                display: none !important;
+            }
+
+            .ticket {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class='ticket'>
+        <table style='width:100%;'>
+            <tr>
+            </tr>
+            <tr>
+                <td style='text-align: center; font-size: 18px;'>
+                    <span>@Model.TenDonVi</span>
+                    <br>
+                    <span>-----***-----</span>
+                    <span style='font-size: 14px; display: block;'>Mã số thuế: @Model.MaSoThue</span>
+                    <span style='font-size: 14px; display: block;'>Điện thoại: @Model.SoDienThoai</span>
+                    <span style='font-size: 14px; display: block;'>Liên 1: Lưu</span>
+                </td>
+            </tr>
+            <!--<tr>
+				<td>
+					<span style='display: block; text-align:center;font-size:11px;'>CN CÔNG TY CP PHÁT TRIỂN DU LỊCH AN
+						GIANG
+						</BR>
+						KHU DU LỊCH LÂM VIÊN NÚI CẦM
+
+						</br>
+						MST: 1601067547 - 002. ĐC: Xã An Hảo, huyện Tịnh Biên, tỉnh An Giang</br>
+						Điện thoại: 02966.557.555 - 0296.3760229
+						<br />
+						Liên 1: Lưu
+					</span>
+				</td>
+			</tr>-->
+            <tr>
+                <td
+                    style='font-size: 18px;text-align: center; font-weight: bold; padding-top: 7px; padding-bottom: 7px;'>
+                    <pre style='display: block; font-size: 20px;margin-top: -7px;'>@Model.TenHienThi</pre>
+                    <span style='display: block;margin-top: -12px;'>Số tiền: @Model.GiaVe</span>
+                </td>
+            </tr>
+        </table>
+        <table style='width:100%;'>
+            <tr>
+                <td style='width: 25mm;text-align: center; padding-left: 5px; text-align: center; margin: 0 auto;'
+                    rowspan='3'>
+                    <span style='font-size: 12px;'>@Model.MaVe</span>
+                    <img style='width: 22mm;' src='data:image/png;base64,@Model.QRCode'>
+                </td>
+                <td style='text-align: center; width: 65mm;font-size: 13px;'>
+                    <span style='display: block;font-size: 14px;'>Giờ: @Model.GioBanVe</span>
+                    <span style='display: block;font-size: 14px;'>Ngày: @Model.NgayThangNam</span>
+                    <span style='display: block; font-weight: bold;'>Người thu tiền</span>
+                    <span>@Model.NhanVien</span>
+                </td>
+            </tr>
+        </table>
+        <table style='margin-top: 1mm;'>
+            <tr style='width: 80mm;'>
+                <td colspan='2' style='text-align: left; font-size: 12px;'>
+                    <span style='display: block;'>Địa chỉ: @Model.DiaChi</span>
+                    <span style='display: block;'>Mẫu số - ký hiệu: @Model.MSKH</span>
+                </td>
+            </tr>
+        </table>
+        <hr>
+        <table style='margin-top: 0mm;width: 100%;'>
+            <tr style='width: 100%;'>
+                <td style='text-align: center; font-size: 9px;'>
+                    <span style='display: block;'>Đơn vị cung cấp hóa đơn điện tử:</span>
+                    <span style='display: block;'>Tập đoàn Bưu chính Viễn thông Việt Nam VNPT
+                        <br> (MST: 0108212803 - SDT:
+                        1800.1260)
+                    </span>
+                    <span style='display: block;'>Tra cứu hóa đơn tại:
+                        @Model.LinkTraCuu</span>
+                    <span style='display: block;'>Mã tra cứu: @Model.Fkeys</span>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class='ticket'>
+        <table style='width:100%;'>
+            <tr>
+
+
+            </tr>
+            <tr>
+                <td style='text-align: center; font-size: 18px;' colspan="2">
+                    <span><span>@Model.TenDonVi</span></span>
+                    <br>
+                    <span>-----***-----</span>
+                    <span style='font-size: 14px; display: block;'>Mã số thuế: @Model.MaSoThue</span>
+                    <span style='font-size: 14px; display: block;'>Điện thoại: @Model.SoDienThoai</span>
+                    <span style='font-size: 14px; display: block;'>Liên 2: Giao người mua</span>
+                </td>
+            </tr>
+            <!--<tr>
+				<td colspan="2">
+					<span style='display: block; text-align:center;font-size:11px;'>CN CÔNG TY CP PHÁT TRIỂN DU LỊCH AN
+						GIANG
+						</BR>
+						KHU DU LỊCH LÂM VIÊN NÚI CẦM
+
+						</br>
+						MST: 1601067547 - 002. ĐC: Xã An Hảo, huyện Tịnh Biên, tỉnh An Giang</br>
+						Điện thoại: 02966.557.555 - 0296.3760229
+						<br />
+						Liên 2: Giao người mua
+					</span>
+				</td>
+			</tr>-->
+            <tr>
+                <td style='font-size: 18px;text-align: center; font-weight: bold; padding-top: 7px; padding-bottom: 7px;'
+                    colspan="2">
+                    <pre style='display: block; font-size: 20px;margin-top: -7px;'>@Model.TenHienThi</pre>
+                    <span style='display: block;margin-top: -12px;'>Số tiền: @Model.GiaVe</span>
+                </td>
+            </tr>
+            <tr>
+                <td style='width: 25mm;text-align: center; padding-left: 5px; text-align: center; margin: 0 auto;'
+                    rowspan='3'>
+                    <span style='font-size: 14px; font-weight: bold;'>@Model.MaVe</span>
+                </td>
+                <td style='text-align: center; width: 65mm;font-size: 13px;'>
+                    <span style='display: block;font-size: 14px;'>Giờ: @Model.GioBanVe</span>
+                    <span style='display: block;font-size: 14px;'>Ngày: @Model.NgayThangNam</span>
+                    <span style='display: block; font-weight: bold;'>Người thu tiền</span>
+                    <span>@Model.NhanVien</span>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class='ticket'>
+        <table style='width:100%;'>
+            <tr>
+
+
+            </tr>
+            <tr>
+                <td style='text-align: center; font-size: 18px;' colspan="2">
+                    <span><span>@Model.TenDonVi</span></span>
+                    <br>
+                    <span>-----***-----</span>
+                    <span style='font-size: 14px; display: block;'>Mã số thuế: @Model.MaSoThue</span>
+                    <span style='font-size: 14px; display: block;'>Điện thoại: @Model.SoDienThoai</span>
+                    <span style='font-size: 14px; display: block;'>Liên 3: Kiểm soát</span>
+                </td>
+            </tr>
+            <!--<tr>
+				<td colspan="2">
+					<span style='display: block; text-align:center;font-size:11px;'>CN CÔNG TY CP PHÁT TRIỂN DU LỊCH AN
+						GIANG
+						</BR>
+						KHU DU LỊCH LÂM VIÊN NÚI CẦM
+
+						</br>
+						MST: 1601067547 - 002. ĐC: Xã An Hảo, huyện Tịnh Biên, tỉnh An Giang</br>
+						Điện thoại: 02966.557.555 - 0296.3760229
+						<br />
+						Liên 3: Giao người mua
+					</span>
+				</td>
+			</tr>-->
+            <tr>
+                <td style='font-size: 18px;text-align: center; font-weight: bold; padding-top: 7px; padding-bottom: 7px;'
+                    colspan="2">
+                    <pre style='display: block; font-size: 20px;margin-top: -7px;'>@Model.TenHienThi</pre>
+                    <span style='display: block;margin-top: -12px;'>Số tiền: @Model.GiaVe</span>
+                </td>
+            </tr>
+            <tr>
+                <td style='width: 25mm;text-align: center; padding-left: 5px; text-align: center; margin: 0 auto;'
+                    rowspan='3'>
+                    <span style='font-size: 14px; font-weight: bold;'>@Model.MaVe</span>
+                </td>
+                <td style='text-align: center; width: 65mm;font-size: 13px;'>
+                    <span style='display: block;font-size: 14px;'>Giờ: @Model.GioBanVe</span>
+                    <span style='display: block;font-size: 14px;'>Ngày: @Model.NgayThangNam</span>
+                    <span style='display: block; font-weight: bold;'>Người thu tiền</span>
+                    <span>@Model.NhanVien</span>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+
+</html>

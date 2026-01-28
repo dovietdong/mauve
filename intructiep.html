@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xem trước vé in</title>
+<style>
+  body {
+    background: #eee;
+    font-family: "Arial", sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .ticket {
+    width: 58mm; /* mô phỏng khổ in Sunmi */
+    background: #fff;
+    color: #000;
+    padding: 10px 5px;
+    box-shadow: 0 0 3px rgba(0,0,0,0.2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .ticket div {
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .ticket img {
+    max-width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<div id="preview"></div>
+
+<script>
+    //wap: 1 -> margin-bottom: 8px, wap:0 -> margin-bottom: 8px
+const printData = [
+    {"type":"TEXT","font":23,"weight":true,"wap":1,"align":"CENTER","text":"@Model.TenDonVi"},
+    {"type":"TEXT","font":20,"weight":true,"wap":0,"align":"CENTER","text":"@Model.BienSoXe"}, 
+    {"type":"TEXT","font":20,"weight":true,"wap":0,"align":"CENTER","text":"280 Bà Triệu, P. Đông Thọ"}, 
+    {"type":"TEXT","font":20,"weight":true,"wap":0,"align":"CENTER","text":"TP. Thanh Hóa, T. Thanh Hóa"},
+    {"type":"TEXT","font":20,"weight":true,"wap":0,"align":"CENTER","text":"Mã số thuế: @Model.MaSoThue"}, 
+    {"type":"TEXT","font":20,"weight":true,"wap":0,"align":"CENTER","text":"Ký hiệu: @Model.MSKH - Số: @Model.MaHoaDon"}, 
+    {"type":"TEXT","font":28,"weight":true,"wap":0,"align":"CENTER","text":"@Model.TenVe"}, 
+    {"type":"TEXT","font":28,"weight":true,"wap":0,"align":"CENTER","text":"@Model.TenHienThi"}, 
+    {"type":"TEXT","font":30,"weight":true,"wap":0,"align":"CENTER","text":"Số tiền: @Model.GiaVe/lượt"},
+    {"type":"TEXT","font":18,"weight":true,"wap":0,"align":"CENTER","text":"(Đã bao gồm thuế GTGT và BH hành khách)"},
+    {"type":"TEXT","font":17,"weight":true,"wap":0,"align":"CENTER","text":"@Model.MaVe"}, 
+    {"type":"TEXT","font":24,"weight":true,"wap":0,"align":"CENTER","text":"Thời gian bán: @Model.GioBanVe @Model.NgayThangNam"}, 
+    {"type":"TEXT","font":22,"weight":true,"wap":0,"align":"CENTER","text":"Người thu: @Model.NhanVien"}, 
+    {"type":"QR","size":5,"error":3,"wap":1,"text":"@Model.MaVe"}, 
+    {"type":"TEXT","font":22,"weight":true,"wap":0,"align":"CENTER","text":"Khách hàng giữ vé để kiểm tra"}, 
+    {"type":"TEXT","font":18,"weight":true,"wap":0,"align":"CENTER","text":"Phần mềm được cung cấp bởi VNPT"}, 
+    {"type":"TEXT","font":10,"weight":true,"wap":0,"align":"CENTER","text":" "}
+];
+
+
+function generateHtml(data) {
+  let html = `<div class="ticket">`;
+
+  data.forEach(item => {
+    if (item.type === "TEXT") {
+      const marginBottom = item.wap === 1 ? "8px" : "0";
+      html += `
+        <div style="
+          font-size:${item.font}px;
+          text-align:${item.align.toLowerCase()};
+          font-weight:${item.weight ? 'bold' : 'normal'};
+          margin-bottom:${marginBottom};
+          display:inline-block;
+          width:100%;
+        ">
+          ${item.text}
+        </div>`;
+    }
+
+    else if (item.type === "QR") {
+      const marginBottom = item.wap === 1 ? "8px" : "0";
+      html += `
+        <div style="text-align:center; margin:${marginBottom} 0;">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=${item.size * 50}x${item.size * 50}&data=${encodeURIComponent(item.text)}">
+        </div>`;
+    }
+  });
+
+  html += `</div>`;
+  return html;
+}
+
+document.getElementById("preview").innerHTML = generateHtml(printData);
+</script>
+
+</body>
+</html>

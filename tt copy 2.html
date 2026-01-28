@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' c>
+    <meta http-equiv='X-UA-Compatible' c>
+    <title>Vé điện tử</title>
+    <style>
+        body {
+            font-size: 13px;
+            font-family: Times New Roman, Arial, Helvetica, sans-serif;
+        }
+
+        .ticket {
+            border: 1px solid #000;
+            margin: 18px auto;
+            padding: 0 5px;
+            width: 80mm;
+            background: #FFF;
+            color: #000;
+            line-height: 1.4;
+            font-family: Times New Roman, Arial, Helvetica, sans-serif;
+            font-size: 13px;
+        }
+
+        .ticket table {
+            border-collapse: collapse;
+            table-layout: fixed;
+            width: 100%;
+        }
+
+        .ticket td {
+            vertical-align: top;
+            word-wrap: break-word;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .sortable-td {
+            min-height: 30px;
+            padding: 0 0 5px 0;
+        }
+
+        .sortable-span {
+            display: block;
+            text-align: center;
+            font-size: 13px;
+            /* font-size mặc định */
+            font-family: Arial, sans-serif;
+        }
+
+        .span-label:not(:empty)::after {
+            content: ": ";
+        }
+
+        @media print {
+
+            .hidden-print,
+            .hidden-print * {
+                display: none !important;
+            }
+
+            .ticket {
+                page-break-after: always;
+                break-after: page;
+            }
+
+            .selected-span {
+                border: none !important;
+                background-color: white !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ticket">
+
+        <table style="width:100%;" class="JPadding JColResizer" id="JColResizer1">
+            <tbody>
+                <tr class="sortable-tr ui-sortable">
+                    <td class="sortable-td connectedSortable ui-sortable-handle ui-sortable" style="width: 100%;">
+                        <span class="sortable-span ui-sortable-handle"
+                            style="font-weight: bold; font-size: 18px; padding-top: 3px; padding-bottom: 3px;">
+                            <span class="span-label" data-label="Giá vé">Số tiền</span>
+                            <span class="span-value">@Model.GiaVe</span>
+                        </span><span class="sortable-span ui-sortable-handle"
+                            style="font-weight: bold; padding-top: 14px; padding-bottom: 14px; font-size: 18px;">
+                            <span class="span-label" data-label="Tên hiển thị"></span>
+                            <span class="span-value">@Model.TenHienThi</span>
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table style="width:100%;" class="JPadding JColResizer" id="JColResizer2">
+            <tbody>
+                <tr class="sortable-tr ui-sortable">
+                    <td class="sortable-td connectedSortable ui-sortable-handle ui-sortable" style="width: 34.2%;">
+                        <span class="sortable-span ui-sortable-handle" style="font-size: 12px;">
+                            <span class="span-label" data-label="Mã vé"></span>
+                            <span class="span-value">@Model.MaVe</span>
+                        </span>
+                        <img class="sortable-span qr-resizable ui-sortable-handle" id="qr-resizable"
+                            style="display: block; margin: 0 auto; width: 22mm; height: 22mm;"
+                            src="data:image/png;base64,@Model.QRCode">
+                    </td>
+                    <td class="sortable-td connectedSortable ui-sortable-handle ui-sortable show-handle"
+                        style="width: 65.8%;">
+                        <span class="sortable-span ui-sortable-handle" style="">
+                            <span class="span-label" data-label="Ngày xuất vé (dd/mm/yyyy)"></span>
+                            <span class="span-value">@Model.NgayThangNam</span>
+                        </span>
+                        <span class="sortable-span ui-sortable-handle" style="font-weight: bold;">
+                            <span class="span-label" data-label="">Người thu tiền</span>
+                        </span>
+                        <span class="sortable-span ui-sortable-handle" style="">
+                            <span class="span-label" data-label="Tên nhân viên"></span>
+                            <span class="span-value">@Model.NhanVien</span>
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table style="width:100%;" class="JPadding JColResizer" id="JColResizer4">
+            <tbody>
+                <tr class="sortable-tr ui-sortable">
+                    <td class="sortable-td connectedSortable ui-sortable-handle ui-sortable" style="width: 100%;">
+
+                        <span class="sortable-span ui-sortable-handle" style="font-size: 9px;">
+                            <span class="span-label" data-label="Link tra cứu hóa đơn">Tra cứu hóa đơn tại</span>
+                            <span class="span-value">@Model.LinkTraCuu</span>
+                        </span>
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
+
+<script>
+    //     const printData = [
+    //     {"type":"TEXT","font":18,"weight":true,"wap":0,"align":"CENTER","text":"Số tiền: @Model.GiaVe"},
+    //     {"type":"TEXT","font":18,"weight":true,"wap":0,"align":"CENTER","text":"Tên hiển thị: @Model.TenHienThi"},
+    //     {"type":"TEXT","font":12,"weight":true,"wap":0,"align":"CENTER","text":"Mã vé: @Model.MaVe"},
+    //     {"type":"QR","size":22,"error":3,"wap":1,"text":"VNPTEticket"}, 
+    //     {"type":"TEXT","font":18,"weight":true,"wap":0,"align":"CENTER","text":"Ngày xuất vé (dd/mm/yyyy): @Model.NgayThangNam"},
+    //     {"type":"TEXT","font":18,"weight":true,"wap":0,"align":"CENTER","text":"Người thu tiền"},
+    //     {"type":"TEXT","font":18,"weight":true,"wap":0,"align":"CENTER","text":"Tên nhân viên: @Model.NhanVien"},
+    //     {"type":"TEXT","font":9,"weight":true,"wap":0,"align":"CENTER","text":"Tra cứu hóa đơn tại: @Model.LinkTraCuu"},
+    // ];
+</script>
+
+<script>
+const PRINT_CONFIG = {
+    default: {
+        font: 13,
+        align: 'CENTER',
+        wap: 0,
+        weight: false
+    },
+
+    qr: {
+        size: 22,
+        error: 3,
+        wap: 1,
+        defaultText: 'VNPTEticket'
+    },
+
+    fontMap: {
+        9: 9,
+        12: 12,
+        18: 18
+    },
+
+    alignMap: {
+        left: 'LEFT',
+        center: 'CENTER',
+        right: 'RIGHT'
+    }
+};
+</script>
+
+<script>
+function getFontSize(el) {
+    const size = el.style.fontSize || getComputedStyle(el).fontSize;
+    const px = size ? parseInt(size) : PRINT_CONFIG.default.font;
+    return PRINT_CONFIG.fontMap[px] || px;
+}
+
+function getAlign(el) {
+    const align = el.style.textAlign || getComputedStyle(el).textAlign;
+    return PRINT_CONFIG.alignMap[align] || PRINT_CONFIG.default.align;
+}
+
+function getWeight(el) {
+    const w = el.style.fontWeight || getComputedStyle(el).fontWeight;
+    return w === 'bold' || parseInt(w) >= 600;
+}
+
+function getText(span) {
+    const labelEl = span.querySelector('.span-label');
+    const valueEl = span.querySelector('.span-value');
+
+    const label = labelEl?.dataset.label || labelEl?.innerText || '';
+    const value = valueEl?.innerText || '';
+
+    if (label && value) return `${label}: ${value}`;
+    return value || label;
+}
+</script>
+
+
+<script>
+function htmlToPrintData(rootSelector = '.ticket') {
+    const result = [];
+    const root = document.querySelector(rootSelector);
+    if (!root) return result;
+
+    root.querySelectorAll('table').forEach(table => {
+        table.querySelectorAll('tr').forEach(tr => {
+
+            // TD: trái → phải
+            Array.from(tr.children)
+                .filter(td => td.tagName === 'TD')
+                .forEach(td => {
+
+                    td.childNodes.forEach(node => {
+
+                        // TEXT
+                        if (
+                            node.nodeType === 1 &&
+                            node.classList.contains('sortable-span')
+                        ) {
+                            const text = getText(node);
+                            if (!text) return;
+
+                            result.push({
+                                type: 'TEXT',
+                                font: getFontSize(node),
+                                weight: getWeight(node),
+                                wap: PRINT_CONFIG.default.wap,
+                                align: getAlign(node),
+                                text
+                            });
+                        }
+
+                        // QR
+                        if (
+                            node.nodeType === 1 &&
+                            node.tagName === 'IMG' &&
+                            node.src?.startsWith('data:image')
+                        ) {
+                            result.push({
+                                type: 'QR',
+                                size: parseInt(node.style.width) || PRINT_CONFIG.qr.size,
+                                error: PRINT_CONFIG.qr.error,
+                                wap: PRINT_CONFIG.qr.wap,
+                                text: PRINT_CONFIG.qr.defaultText
+                            });
+                        }
+                    });
+                });
+        });
+    });
+
+    return result;
+}
+</script>
+
+<script>
+const printData = htmlToPrintData();
+console.log(printData);
+</script>

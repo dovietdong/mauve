@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Thông tin tài khoản</title>
+</head>
+
+<body style='font-family: Arial, sans-serif;line-height: 1.4;'>
+    <div class='container' style='max-width: 800px;margin: 0 auto;padding: 20px;border: 1px solid #ddd;'>
+        <div class='header' style='display: flex;align-items: center;justify-content: space-between;background-color: #0066cc;padding: 10px 20px;color: white;'>
+            <img src='cid:{headerLogo.ContentId}' alt='Header Logo' style='width: 125px;height: 61px;'>
+            <div class='header-text' style='flex-grow: 1;font-size: 16px;font-weight: bold;margin-left: 390px;text-align: center;'>GIẢI PHÁP VÉ ĐIỆN TỬ<br style='content: &quot;&quot;;display: block;margin: 5px 0;'>VNPT-eTICKET</div>
+        </div>
+        <div class='content' style='margin-top: 20px;line-height: 1.4;'>
+            <h2 class='blue-text' style='text-align: center;color: #0066cc;'>THÔNG BÁO SỐ LƯỢNG VÉ CHƯA XUẤT HÓA ĐƠN</h2>
+            <p class='blue-text' style='font-weight: bold;color: #0066cc;'>Kính gửi Quý đơn vị:
+                <span class='blue-text' style='color: #0066cc;'>@Model.TenantName</span>
+            </p>
+            <p>Hệ thống xin thông báo đến Quý đơn vị về <span class='blue-text' style='color: #0066cc;'>số lượng vé đã phát hành nhưng có trạng thái Chưa xuất hóa đơn</span> tính từ đầu tháng đến ngày hiện tại như sau:</p>
+            <ul>
+                <!-- {Số lượng vé có trạng thái hóa đơn Chưa xuất hóa đơn tính từ 00:00 ngày 01/ tháng/ năm hiện tại đến của ngày hiện tại} -->
+                <li>Tổng số vé có trạng thái Chưa xuất hóa đơn: 
+                    <span style='color: #fd3535;'> @Model.SoLuongVeChuaXuatHoaDon</span></li>
+            </ul>
+            <p>Để đảm bảo việc quản lý hóa đơn và đối soát dữ liệu được chính xác, Quý đơn vị vui lòng kiểm tra và thực
+                hiện xuất hóa đơn đối với các vé nêu trên trong thời gian sớm nhất.</p>
+            <p>Quý khách hàng có thể tham khảo hướng dẫn cụ thể tại  <a href='#' class='blue-text' style='color: #0066cc;'>Link này</a></p>
+            <p>Link đăng nhập vào hệ thống vé: 
+                <a href='https://eticket.vnpt.vn' class='blue-text' style='color: #0066cc;'>https://eticket.vnpt.vn</a></p>
+            <p>Mọi yêu cầu cần được hỗ trợ, Quý khách hàng vui lòng liên hệ:</p>
+            <ul>
+                <li>Tổng đài hỗ trợ: <span class='blue-text' style='color: #0066cc;'>18001260</span></li>
+            </ul>
+            <p class='blue-text' style='font-weight: bold;color: #0066cc;'>Trân trọng cảm ơn sự phối hợp của Quý đơn vị.</p>
+        </div>
+        <div class='footer' style='display: flex;align-items: center;justify-content: space-between;background-color: #0066cc;padding: 10px 20px;color: white;'>
+            <img src='cid:{footerLogo.ContentId}' alt='Footer Logo' style='width: 66px;height: auto;'>
+            <div class='footer-text' style='flex-grow: 1;font-size: 14px;font-weight: bold;margin-left: 310px;text-align: center;'>TỔNG ĐÀI
+                HỖ TRỢ 24/7: 18001260<br>ĐỊA CHỈ: 57 HUỲNH THÚC KHÁNG, ĐỐNG ĐA, HÀ NỘI</div>
+        </div>
+    </div>
+</body>
+
+</html>
